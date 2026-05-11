@@ -1,0 +1,50 @@
+
+Better chunking
+    chunks = text.split("\n")
+
+    Split using paragraphs/sentences instead of random cuts
+    Keeps semantic meaning intact
+    Better retrieval quality
+
+
+Chunk overlap
+    start += size - overlap
+
+    Repeat small text between chunks
+    Prevents context loss at boundaries
+    Improves semantic continuity
+
+Metadata filtering
+    {
+    "content": chunk,
+    "page": 5,
+    "category": "HR"
+    }
+
+    WHERE category = 'HR'
+    Store extra info with chunks
+    Filter retrieval using metadata
+    Useful for multi-document systems
+
+
+Reranking
+    top_20_chunks -> reranker_model -> best_3_chunks (best 3 send to llm)
+
+    Retrieve many chunks first
+    AI reorders by relevance
+    Final context becomes cleaner
+
+
+Streaming responses
+    for chunk in response:
+        print(chunk)
+        
+    Send tokens gradually
+    User sees typing effect
+    Faster perceived response time
+
+Citations/source pages
+    Show where answer came from
+    Improves trust and verification
+    Common in enterprise RAG
+
